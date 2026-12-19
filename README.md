@@ -12,7 +12,6 @@
 <a href="https://github.com/muhammad-fiaz/uuid/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/uuid/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos%20%7C%20android%20%7C%20ios%20%7C%20freebsd-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/uuid/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/uuid?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/uuid/"><img src="https://hits.sh/github.com/muhammad-fiaz/uuid.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
 <p><em>A production-grade UUID library for C/C++ implementing RFC 9562.</em></p>
@@ -21,6 +20,7 @@
 <a href="https://muhammad-fiaz.github.io/uuid/api/overview">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/uuid/guide/getting-started">Quick Start</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -101,8 +101,8 @@
 ```cmake
 include(FetchContent)
 FetchContent_Declare(uuid
-    GIT_REPOSITORY https://github.com/muhammad-fiaz/uuid.git
-    GIT_TAG v0.1.0)
+ GIT_REPOSITORY https://github.com/muhammad-fiaz/uuid.git
+ GIT_TAG v0.1.0)
 FetchContent_MakeAvailable(uuid)
 target_link_libraries(your_target PRIVATE uuid::static)
 ```
@@ -145,26 +145,26 @@ sudo cmake --install build  # or set CMAKE_INSTALL_PREFIX
 #include <stdio.h>
 
 int main(void) {
-    uuid_t uuid;
-    char buf[UUID_STRING_LEN];
+ uuid_t uuid;
+ char buf[UUID_STRING_LEN];
 
-    /* Generate a random UUID v4 */
-    uuid_v4(&uuid);
-    uuid_format(&uuid, buf, sizeof(buf));
-    printf("Random UUID: %s\n", buf);
+ /* Generate a random UUID v4 */
+ uuid_v4(&uuid);
+ uuid_format(&uuid, buf, sizeof(buf));
+ printf("Random UUID: %s\n", buf);
 
-    /* Generate a time-based UUID v7 */
-    uuid_v7_state_t state;
-    uuid_v7_init(&state);
-    uuid_v7(&state, &uuid);
-    uuid_format(&uuid, buf, sizeof(buf));
-    printf("UUID v7:     %s\n", buf);
+ /* Generate a time-based UUID v7 */
+ uuid_v7_state_t state;
+ uuid_v7_init(&state);
+ uuid_v7(&state, &uuid);
+ uuid_format(&uuid, buf, sizeof(buf));
+ printf("UUID v7: %s\n", buf);
 
-    /* Parse a UUID */
-    uuid_parse(&uuid, "550e8400-e29b-41d4-a716-446655440000");
-    printf("Version:     %d\n", uuid_version(&uuid));
+ /* Parse a UUID */
+ uuid_parse(&uuid, "550e8400-e29b-41d4-a716-446655440000");
+ printf("Version: %d\n", uuid_version(&uuid));
 
-    return 0;
+ return 0;
 }
 ```
 
@@ -175,20 +175,20 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    uuid_t uuid;
-    char buf[UUID_STRING_LEN];
+ uuid_t uuid;
+ char buf[UUID_STRING_LEN];
 
-    /* UUID v3 (MD5) with DNS namespace */
-    uuid_v3_ns(UUID_NS_DNS, "example.com", 11, &uuid);
-    uuid_format(&uuid, buf, sizeof(buf));
-    printf("v3: %s\n", buf);
+ /* UUID v3 (MD5) with DNS namespace */
+ uuid_v3_ns(UUID_NS_DNS, "example.com", 11, &uuid);
+ uuid_format(&uuid, buf, sizeof(buf));
+ printf("v3: %s\n", buf);
 
-    /* UUID v5 (SHA-1) with DNS namespace */
-    uuid_v5_ns(UUID_NS_DNS, "example.com", 11, &uuid);
-    uuid_format(&uuid, buf, sizeof(buf));
-    printf("v5: %s\n", buf);
+ /* UUID v5 (SHA-1) with DNS namespace */
+ uuid_v5_ns(UUID_NS_DNS, "example.com", 11, &uuid);
+ uuid_format(&uuid, buf, sizeof(buf));
+ printf("v5: %s\n", buf);
 
-    return 0;
+ return 0;
 }
 ```
 
@@ -294,3 +294,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## License
 
 MIT License - Copyright (c) 2026 Muhammad Fiaz - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

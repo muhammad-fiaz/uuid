@@ -227,14 +227,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {
           text: 'Support',
           items: [
-            {
-              text: 'Sponsor',
-              link: 'https://github.com/sponsors/muhammad-fiaz'
-            },
-            {
-              text: 'Donate',
-              link: 'https://buymeacoffee.com/muhammadfiaz'
-            }
+            { text: 'Sponsor', link: 'https://github.com/sponsors/muhammad-fiaz' },
           ]
         },
         {
