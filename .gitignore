@@ -22,7 +22,6 @@ out/
 *.out
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -81,3 +80,5 @@ htmlcov/
 *.user
 *.ncb
 *.sdf
+config.bat
+node_modules
